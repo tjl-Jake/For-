@@ -1,0 +1,31 @@
+import { Canvas } from '@react-three/fiber'
+import { Bloom, EffectComposer, Noise, Vignette } from '@react-three/postprocessing'
+
+export const SignatureScene = () => {
+  return (
+    <Canvas 
+      shadows 
+      camera={{ position: [0, 2, 10], fov: 45 }}
+      gl={{ antialias: false, stencil: false, depth: true }}
+    >
+      <color attach="background" args={['#F5F5F3']} />
+      
+      {/* 光影布置 */}
+      <ambientLight intensity={0.5} />
+      <spotLight position={[10, 10, 10]} angle={0.15} penumbra={1} intensity={2} castShadow />
+      
+      <ChristmasTree />
+
+      {/* 电影感后期 */}
+      <EffectComposer disableNormalPass>
+        <Bloom 
+          luminanceThreshold={1} 
+          mipmapBlur 
+          intensity={1.5} 
+          radius={0.4} 
+        />
+        <Vignette eskil={false} offset={0.1} darkness={0.5} />
+      </EffectComposer>
+    </Canvas>
+  )
+}
